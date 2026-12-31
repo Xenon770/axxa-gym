@@ -530,6 +530,14 @@
     .cta-row .btn{flex:1 1 100%}
     .price-row{align-items:flex-start}
   }
+
+  .promo-countdown{margin-top:22px;background:#fff1f2;border:1.5px solid #f3b8c6;border-radius:16px;padding:16px 18px;color:#1f2937;max-width:560px}
+  .promo-countdown-title{font-weight:700;font-size:16px;margin:0 0 12px;color:#1f2937}
+  .promo-countdown-row{display:flex;align-items:flex-start;gap:8px}
+  .promo-countdown-unit{text-align:center}
+  .promo-countdown-box{background:#fff;border-radius:10px;min-width:52px;padding:8px 6px;font-size:26px;font-weight:800;line-height:1;color:#111827;box-shadow:0 1px 4px rgba(0,0,0,.08);font-variant-numeric:tabular-nums}
+  .promo-countdown-label{margin-top:6px;font-size:11px;font-weight:800;letter-spacing:.08em;color:#e11d48}
+  .promo-countdown-colon{font-size:22px;font-weight:800;line-height:42px;color:#374151}
 </style>
 </head>
 <body>
@@ -563,6 +571,19 @@
       <div class="cta-row">
         <a class="btn btn-primary" href="#beli">Beli sekarang — <s>Rp50.000</s> Rp15.000</a>
         <a class="btn btn-ghost" href="#fitur">Fiturnya apa saja?</a>
+      </div>
+      
+      <div class="promo-countdown" role="timer" aria-label="Promo Rp15.000 berakhir dalam">
+        <p class="promo-countdown-title">Promo Rp15.000 berakhir dalam</p>
+        <div class="promo-countdown-row">
+          <div class="promo-countdown-unit"><div class="promo-countdown-box" id="cd-hari">0</div><div class="promo-countdown-label">HARI</div></div>
+          <div class="promo-countdown-colon">:</div>
+          <div class="promo-countdown-unit"><div class="promo-countdown-box" id="cd-jam">05</div><div class="promo-countdown-label">JAM</div></div>
+          <div class="promo-countdown-colon">:</div>
+          <div class="promo-countdown-unit"><div class="promo-countdown-box" id="cd-menit">00</div><div class="promo-countdown-label">MENIT</div></div>
+          <div class="promo-countdown-colon">:</div>
+          <div class="promo-countdown-unit"><div class="promo-countdown-box" id="cd-detik">00</div><div class="promo-countdown-label">DETIK</div></div>
+        </div>
       </div>
       <p class="hero-note">Khusus Android. File APK tidak diunduh dari halaman ini — dikirim penjual setelah pembayaran terkonfirmasi.</p>
     </div>
@@ -1529,6 +1550,34 @@
       fallback();
     }
   });
+})();
+</script>
+
+<script>
+(function(){
+  var KEY='axxa_gym_promo_deadline';
+  var PERIOD=5*60*60*1000;
+  function deadline(){
+    var now=Date.now(), end=0;
+    try{ end=parseInt(localStorage.getItem(KEY)||'0',10)||0; }catch(e){}
+    if(!end || end<=now){
+      end = end ? end + Math.ceil((now-end+1)/PERIOD)*PERIOD : now+PERIOD;
+      try{ localStorage.setItem(KEY,String(end)); }catch(e){}
+    }
+    return end;
+  }
+  var end=deadline();
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function tick(){
+    var left=end-Date.now();
+    if(left<=0){ end=deadline(); left=end-Date.now(); }
+    var sec=Math.floor(left/1000);
+    document.getElementById('cd-hari').textContent=Math.floor(sec/86400);
+    document.getElementById('cd-jam').textContent=pad(Math.floor(sec%86400/3600));
+    document.getElementById('cd-menit').textContent=pad(Math.floor(sec%3600/60));
+    document.getElementById('cd-detik').textContent=pad(sec%60);
+  }
+  tick(); setInterval(tick,1000);
 })();
 </script>
 </body>
