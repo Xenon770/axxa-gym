@@ -1568,13 +1568,16 @@
 
 <script>
 (function(){
-  var KEY='axxa_gym_promo_deadline';
-  var PERIOD=5*60*60*1000;
+  var KEY='axxa_gym_promo_deadline_v2';
+  function freshRemaining(){
+    // Mulai tidak genap biar natural, contoh sekitar 04:31:11 (acak 04:07:13-04:53:47)
+    return (4*3600 + 7*60 + 13 + Math.floor(Math.random()*(46*60+35)))*1000;
+  }
   function deadline(){
     var now=Date.now(), end=0;
     try{ end=parseInt(localStorage.getItem(KEY)||'0',10)||0; }catch(e){}
     if(!end || end<=now){
-      end = end ? end + Math.ceil((now-end+1)/PERIOD)*PERIOD : now+PERIOD;
+      end = now + freshRemaining();
       try{ localStorage.setItem(KEY,String(end)); }catch(e){}
     }
     return end;
